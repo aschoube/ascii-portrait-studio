@@ -1,0 +1,14 @@
+{
+  "name": "ascii-portrait-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/check-browser.mjs"
+  },
+  "devDependencies": {"playwright-core": "1.56.1"},
+  "engines": {"node": ">=20"}
+}

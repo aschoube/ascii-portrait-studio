@@ -1,0 +1,17 @@
+node_modules/
+dist/
+inputs/
+outputs/
+private/
+reports/
+test-results/
+.env*
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.webp
+*.png
+*.avif
+*.bmp
+.DS_Store

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="description" content="Turn your own photo into real ASCII art, with interactive water-like ripples. Photos stay in your browser.">
+  <title>ASCII Portrait Studio</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">IMAGE → CHARACTERS → ART</p>
+    <h1>ASCII Portrait Studio</h1>
+    <p>Your photo. Real characters. Move your mouse to make ripples.</p>
+    <p class="privacy">Private by design: your photo stays in this browser. No uploads, accounts or API keys.</p>
+  </header>
+  <main>
+    <section class="controls" aria-label="Portrait controls">
+      <label class="upload" for="photo">Choose your photo
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp">
+      </label>
+      <span class="hint">Or drop a photo anywhere. JPEG, PNG, WebP, AVIF or BMP · up to 30 MB.</span>
+      <label>Detail <input id="columns" type="range" min="60" max="220" step="10" value="160"><output id="columns-value">160</output></label>
+      <label>Brightness <input id="gamma" type="range" min="0.6" max="2.4" step="0.1" value="1.6"><output id="gamma-value">1.6</output></label>
+      <label>Framing
+        <select id="crop">
+          <option value="original">Entire photo</option>
+          <option value="portrait">Center crop · 4:5</option>
+          <option value="square">Center crop · square</option>
+        </select>
+      </label>
+      <label class="check"><input id="invert" type="checkbox"> Invert brightness</label>
+      <label class="check"><input id="ripples" type="checkbox" checked> Water ripples</label>
+      <div class="actions">
+        <button id="replay" type="button" disabled>Replay build</button>
+        <button id="png" type="button" disabled>Save PNG</button>
+        <button id="text" type="button" disabled>Save text</button>
+        <button id="demo" type="button">Load demo</button>
+        <button id="clear" type="button">Clear photo</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading the included non-personal demo…</p>
+    </section>
+    <section class="stage" aria-label="ASCII portrait">
+      <div class="stage-title"><span>portrait.txt</span><span id="stats"></span></div>
+      <canvas id="portrait" width="1080" height="1200" aria-label="Animated ASCII artwork from the chosen image"></canvas>
+      <p class="hint">Hover or drag on the artwork. PNG and text exports always contain the undisturbed portrait.</p>
+    </section>
+    <details>
+      <summary>How the code works</summary>
+      <p>The app samples the image’s luminance and picks the closest glyph by its measured ink coverage. It preserves aspect ratio using the character cell’s dimensions. Ripples move the actual characters, then return them to their original positions.</p>
+      <pre><code id="source"></code></pre>
+      <p>No face generation or identity modification. Backgrounds are retained; use a tightly cropped photo or transparent PNG for a clean silhouette.</p>
+    </details>
+  </main>
+  <footer>Original procedural landscape demo; no personal photograph is included. <a href="https://github.com/aschoube/ascii-portrait-studio">Source code</a></footer>
+</body>
+</html>

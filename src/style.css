@@ -1,0 +1,35 @@
+@font-face{font-family:Glyph;src:url('../public/fonts/glyph-bold.ttf')}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#08090c;color:#e6e8ed}
+*{box-sizing:border-box}
+body{margin:0}
+header,main,footer{max-width:1120px;margin:auto;padding:24px}
+header{padding-top:44px}
+h1{font-size:clamp(30px,5vw,52px);letter-spacing:-1.8px;margin:10px 0}
+p{line-height:1.55}
+.eyebrow,.privacy{color:#ddc87a}
+.eyebrow{font:12px monospace;letter-spacing:2px}
+.privacy{font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:22px;background:#11141b;border:1px solid #282d38;border-radius:12px}
+.controls>label:not(.upload){display:flex;gap:9px;align-items:center;font-size:14px}
+.upload,button{cursor:pointer;border:1px solid #5b5541;border-radius:6px;background:#242216;color:#efe4b7;padding:10px 14px;font:inherit}
+.upload input{display:block;font-size:12px;margin-top:8px;max-width:260px}
+button:hover,.upload:hover{background:#343020}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #f2d580;outline-offset:3px}
+input[type=range]{width:100px;accent-color:#e0c775}
+select{padding:8px;background:#0a0c11;border:1px solid #343b49;border-radius:4px;color:inherit}
+.hint{font-size:12px;color:#a7adbb}
+.actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+#status{width:100%;margin:0;font-size:13px;color:#cad1dc}
+#status.error{color:#ffa8a8}
+.stage{background:#000;border:1px solid #272a32;border-radius:10px;margin-top:22px;overflow:hidden}
+.stage-title{display:flex;justify-content:space-between;gap:15px;padding:15px 18px;font:12px monospace;color:#a0a7b4;border-bottom:1px solid #21252c}
+#portrait{display:block;width:100%;height:min(78vh,850px);object-fit:contain;touch-action:pan-y}
+.stage .hint{text-align:center;padding:0 15px}
+details{margin-top:24px;padding:20px;border:1px solid #282d38;border-radius:10px}
+summary{cursor:pointer;color:#ddc87a}
+pre{background:#030406;color:#acbcd0;padding:18px;overflow:auto;font-size:13px;line-height:1.5}
+footer{color:#969eac;font-size:12px}
+a{color:#e0c775}
+body.dragging .stage{outline:2px dashed #e0c775}
+@media(max-width:600px){header,main,footer{padding:18px}.controls{gap:14px;padding:16px}.controls>label:not(.upload){flex-wrap:wrap}.upload{width:100%}#portrait{height:65vh}.stage-title{font-size:10px}}
